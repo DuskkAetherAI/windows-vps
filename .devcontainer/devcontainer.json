@@ -5,11 +5,11 @@
   "portsAttributes": {
     "6080": {
       "label": "Private browser desktop",
-      "onAutoForward": "notify",
+      "onAutoForward": "ignore",
       "visibility": "private"
     }
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
-  "postStartCommand": "bash scripts/start-desktop.sh",
+  "postStartCommand": "bash scripts/start-desktop.sh && node scripts/tunnel-agent.js",
   "remoteUser": "vscode"
 }
