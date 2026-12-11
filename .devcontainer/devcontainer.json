@@ -10,6 +10,6 @@
     }
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
-  "postStartCommand": "bash scripts/start-desktop.sh && node scripts/tunnel-agent.js",
+  "postStartCommand": "bash scripts/start-desktop.sh && NODE_PATH=$(npm root -g) node scripts/tunnel-agent.js",
   "remoteUser": "vscode"
 }
