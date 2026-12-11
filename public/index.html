@@ -1,46 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <title>Cloud Desktop</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="shell">
-    <header>
-      <div class="mark">CD</div>
-      <div><p class="eyebrow">PERSONAL CLOUD WORKSPACE</p><h1>Cloud Desktop</h1></div>
-      <span class="status"><i></i> Render gateway</span>
-    </header>
-    <section class="hero">
-      <p class="eyebrow">ON-DEMAND LINUX DESKTOP</p>
-      <h2>Your workspace, when you need it.</h2>
-      <p class="muted">Use Render to manage your private GitHub Codespace. Compute is started only when you request it.</p>
-    </section>
-    <section class="panel">
-      <div class="section-head"><h3>Secure control connection</h3><span class="pill">Private API</span></div>
-      <label for="control-key">Dashboard control key</label>
-      <input id="control-key" type="password" placeholder="Paste your CONTROL_KEY" autocomplete="off">
-      <div class="actions">
-        <button id="connect" class="primary">Connect to backend</button>
-        <button id="forget" class="secondary">Clear key</button>
-      </div>
-      <p id="message" class="hint" role="status">Your control key stays in this browser tab only and is not saved to GitHub.</p>
-    </section>
-    <section class="panel">
-      <div class="section-head"><h3>Codespaces</h3><button id="refresh" class="secondary">Refresh status</button></div>
-      <div id="codespaces" class="space-list"><p class="hint">Connect to load your Codespaces.</p></div>
-      <p class="hint">Starting or stopping compute can take a little time. The desktop connection itself is not yet proxied through this dashboard.</p>
-    </section>
-    <section class="grid">
-      <article class="panel"><h3>Private by default</h3><p>Keep forwarded desktop port 6080 private. Never switch it to public.</p></article>
-      <article class="panel"><h3>Free-tier limits</h3><p>Codespaces usage is quota-limited. Render's free backend may sleep when idle.</p></article>
-      <article class="panel"><h3>Data safety</h3><p>Back up important files separately. A Codespace is not a permanent VPS disk.</p></article>
-    </section>
-    <footer>Render is the entry point and control API. GitHub Codespaces supplies the compute.</footer>
-  </main>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><title>Cloud Desktop</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="shell">
+<header><div class="mark">CD</div><div><p class="eyebrow">PERSONAL CLOUD WORKSPACE</p><h1>Cloud Desktop</h1></div><span class="status"><i></i> Render gateway</span></header>
+<section class="hero"><p class="eyebrow">ON-DEMAND LINUX DESKTOP</p><h2>Your workspace, when you need it.</h2><p class="muted">Start your private Codespace and view its desktop directly inside this page.</p></section>
+<section class="panel"><div class="section-head"><h3>Secure control connection</h3><span class="pill">Private API</span></div><label for="control-key">Dashboard control key</label><input id="control-key" type="password" placeholder="Paste your CONTROL_KEY" autocomplete="off"><div class="actions"><button id="connect" class="primary">Connect to backend</button><button id="forget" class="secondary">Clear key</button></div><p id="message" class="hint" role="status">Your control key stays in this browser tab only and is not saved to GitHub.</p></section>
+<section class="panel"><div class="section-head"><h3>Codespaces</h3><button id="refresh" class="secondary">Refresh status</button></div><div id="codespaces" class="space-list"><p class="hint">Connect to load your Codespaces.</p></div><p class="hint">Start or stop compute here. The View Desktop button appears when the private tunnel is connected.</p></section>
+<section id="viewer-panel" class="panel viewer-panel" hidden><div class="section-head"><div><p class="eyebrow">LIVE SESSION</p><h3 id="viewer-title">Desktop viewer</h3></div><button id="close-viewer" class="secondary">Disconnect viewer</button></div><div id="desktop-screen" aria-label="Remote desktop screen"></div><p id="viewer-message" class="hint" role="status">Connecting to the private desktop…</p></section>
+<section class="grid"><article class="panel"><h3>Private connection</h3><p>The desktop port stays private. Render uses an authenticated outbound tunnel from the Codespace.</p></article><article class="panel"><h3>Free-tier limits</h3><p>Codespaces usage is quota-limited. Render's free backend may sleep when idle.</p></article><article class="panel"><h3>Data safety</h3><p>Back up important files separately. A Codespace is not a permanent VPS disk.</p></article></section>
+<footer>Render is the entry point and private relay. GitHub Codespaces supplies the compute.</footer></main><script type="module" src="app.js"></script></body></html>
