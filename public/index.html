@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Cloud Desktop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="mark">CD</div>
+      <div>
+        <p class="eyebrow">PERSONAL CLOUD WORKSPACE</p>
+        <h1>Cloud Desktop</h1>
+      </div>
+      <span class="status"><i></i> Gateway online</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">ON-DEMAND LINUX DESKTOP</p>
+      <h2>Your workspace, when you need it.</h2>
+      <p class="muted">Render is your permanent entry point. Start your private compute session in GitHub Codespaces, then connect here.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h3>Connect to desktop</h3>
+        <span class="pill">Private connection</span>
+      </div>
+      <label for="desktop-url">Codespaces forwarded URL (port 6080)</label>
+      <input id="desktop-url" type="url" placeholder="https://your-codespace-6080.app.github.dev" autocomplete="url">
+      <div class="actions">
+        <button id="save" class="secondary">Save connection</button>
+        <button id="open" class="primary">Open desktop ↗</button>
+      </div>
+      <p id="message" class="hint" role="status">Your URL is saved only in this browser. Do not enter passwords or tokens here.</p>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h3>1 · Start compute</h3>
+        <p>Open GitHub Codespaces, start your workspace, and run the desktop startup script if needed.</p>
+        <a href="https://github.com/codespaces" target="_blank" rel="noopener">Open Codespaces ↗</a>
+      </article>
+      <article class="panel">
+        <h3>2 · Keep it private</h3>
+        <p>In the Codespaces Ports tab, port 6080 must remain set to <strong>Private</strong>.</p>
+        <span class="hint">Never make the remote desktop port public.</span>
+      </article>
+      <article class="panel">
+        <h3>3 · Stop when finished</h3>
+        <p>Stop the Codespace when you are done to conserve your free compute allowance.</p>
+        <a href="https://github.com/codespaces" target="_blank" rel="noopener">Manage sessions ↗</a>
+      </article>
+    </section>
+
+    <footer>Render hosts this dashboard. Compute is provided separately and is subject to free-tier limits.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
