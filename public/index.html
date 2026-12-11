@@ -11,52 +11,35 @@
   <main class="shell">
     <header>
       <div class="mark">CD</div>
-      <div>
-        <p class="eyebrow">PERSONAL CLOUD WORKSPACE</p>
-        <h1>Cloud Desktop</h1>
-      </div>
-      <span class="status"><i></i> Gateway online</span>
+      <div><p class="eyebrow">PERSONAL CLOUD WORKSPACE</p><h1>Cloud Desktop</h1></div>
+      <span class="status"><i></i> Render gateway</span>
     </header>
-
     <section class="hero">
       <p class="eyebrow">ON-DEMAND LINUX DESKTOP</p>
       <h2>Your workspace, when you need it.</h2>
-      <p class="muted">Render is your permanent entry point. Start your private compute session in GitHub Codespaces, then connect here.</p>
+      <p class="muted">Use Render to manage your private GitHub Codespace. Compute is started only when you request it.</p>
     </section>
-
     <section class="panel">
-      <div class="section-head">
-        <h3>Connect to desktop</h3>
-        <span class="pill">Private connection</span>
-      </div>
-      <label for="desktop-url">Codespaces forwarded URL (port 6080)</label>
-      <input id="desktop-url" type="url" placeholder="https://your-codespace-6080.app.github.dev" autocomplete="url">
+      <div class="section-head"><h3>Secure control connection</h3><span class="pill">Private API</span></div>
+      <label for="control-key">Dashboard control key</label>
+      <input id="control-key" type="password" placeholder="Paste your CONTROL_KEY" autocomplete="off">
       <div class="actions">
-        <button id="save" class="secondary">Save connection</button>
-        <button id="open" class="primary">Open desktop ↗</button>
+        <button id="connect" class="primary">Connect to backend</button>
+        <button id="forget" class="secondary">Clear key</button>
       </div>
-      <p id="message" class="hint" role="status">Your URL is saved only in this browser. Do not enter passwords or tokens here.</p>
+      <p id="message" class="hint" role="status">Your control key stays in this browser tab only and is not saved to GitHub.</p>
     </section>
-
+    <section class="panel">
+      <div class="section-head"><h3>Codespaces</h3><button id="refresh" class="secondary">Refresh status</button></div>
+      <div id="codespaces" class="space-list"><p class="hint">Connect to load your Codespaces.</p></div>
+      <p class="hint">Starting or stopping compute can take a little time. The desktop connection itself is not yet proxied through this dashboard.</p>
+    </section>
     <section class="grid">
-      <article class="panel">
-        <h3>1 · Start compute</h3>
-        <p>Open GitHub Codespaces, start your workspace, and run the desktop startup script if needed.</p>
-        <a href="https://github.com/codespaces" target="_blank" rel="noopener">Open Codespaces ↗</a>
-      </article>
-      <article class="panel">
-        <h3>2 · Keep it private</h3>
-        <p>In the Codespaces Ports tab, port 6080 must remain set to <strong>Private</strong>.</p>
-        <span class="hint">Never make the remote desktop port public.</span>
-      </article>
-      <article class="panel">
-        <h3>3 · Stop when finished</h3>
-        <p>Stop the Codespace when you are done to conserve your free compute allowance.</p>
-        <a href="https://github.com/codespaces" target="_blank" rel="noopener">Manage sessions ↗</a>
-      </article>
+      <article class="panel"><h3>Private by default</h3><p>Keep forwarded desktop port 6080 private. Never switch it to public.</p></article>
+      <article class="panel"><h3>Free-tier limits</h3><p>Codespaces usage is quota-limited. Render's free backend may sleep when idle.</p></article>
+      <article class="panel"><h3>Data safety</h3><p>Back up important files separately. A Codespace is not a permanent VPS disk.</p></article>
     </section>
-
-    <footer>Render hosts this dashboard. Compute is provided separately and is subject to free-tier limits.</footer>
+    <footer>Render is the entry point and control API. GitHub Codespaces supplies the compute.</footer>
   </main>
   <script src="app.js"></script>
 </body>
